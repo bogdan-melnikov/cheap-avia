@@ -1,0 +1,10 @@
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.DS_Store
+docs/
+*.excalidraw
+audit_report*.txt

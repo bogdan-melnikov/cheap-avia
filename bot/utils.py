@@ -1,3 +1,5 @@
+import re
+
 CITIES = {
     "москва": "MOW",
     "мск": "MOW",
@@ -7,21 +9,23 @@ CITIES = {
     "спб": "LED",
     "питер": "LED",
     "петербург": "LED",
-    "сочи": "AER",
-    "казань": "KZN",
 }
 
-def get_iata_code(user_input: str) -> str | None:
+
+def get_iata_code(user_input: str | None) -> str | None:
     """Ищет IATA-код по введенному тексту. Возвращает None, если не нашел."""
+    if not user_input:
+        return None
+
     text = user_input.lower().strip()
-    
+
     # Сначала проверяем точное совпадение
     if text in CITIES:
         return CITIES[text]
-    
-    # Полнотекстовый поиск (если ввели "город Москва" или "Санкт-Петербург г.")
+
+    # Поиск по границам слов (чтобы «Омск» не определялся как «мск»)
     for city_name, code in CITIES.items():
-        if city_name in text:
+        if re.search(rf"\b{re.escape(city_name)}\b", text):
             return code
-            
+
     return None

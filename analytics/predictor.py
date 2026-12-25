@@ -11,6 +11,7 @@ class BuyRecommendation:
     buy_date: date
     expected_price: int
     days_before: int
+    buy_now: bool = False
 
 
 async def get_best_buy_date(
@@ -57,8 +58,17 @@ async def get_best_buy_date(
         )
         avg_price = int(sum(best_prices) / len(best_prices))
 
+        today = date.today()
+        buy_date = departure_date - timedelta(days=best_days_left)
+        buy_now = False
+        if buy_date < today:
+            buy_date = today
+            best_days_left = max((departure_date - today).days, 0)
+            buy_now = True
+
         return BuyRecommendation(
-            buy_date=departure_date - timedelta(days=best_days_left),
+            buy_date=buy_date,
             expected_price=avg_price,
             days_before=best_days_left,
+            buy_now=buy_now,
         )

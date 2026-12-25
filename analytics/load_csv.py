@@ -3,14 +3,13 @@ import csv
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import delete, select
+from sqlalchemy import select
 
 from db.database import async_session, init_db
 from db.models import PriceHistory, Route
 
-CSV_PATH = Path("analytics/flight_price_history_2025.csv")
+CSV_PATH = Path(__file__).resolve().parent.parent / "data" / "flight_price_history_2025.csv"
 
-# Проверь соответствие direction_id -> (origin, destination)
 DIRECTION_MAP: dict[int, tuple[str, str]] = {
     1: ("MOW", "LED"),
     2: ("LED", "MOW"),
@@ -21,8 +20,12 @@ async def load_csv() -> None:
     await init_db()
 
     async with async_session() as session:
-        # Очищаем старую синтетику, чтобы не было дублей
-        await session.execute(delete(PriceHistory))
+        existing_id = (
+            await session.execute(select(PriceHistory.id).limit(1))
+        ).scalar_one_or_none()
+        if existing_id is not None:
+            print("Данные в price_history уже загружены, повторная загрузка не требуется.")
+            return
 
         route_id_map: dict[int, int] = {}
         for dir_id, (origin, dest) in DIRECTION_MAP.items():

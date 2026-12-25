@@ -9,5 +9,9 @@ chrome_profile/
 
 *.exe
 *.out
+*.log
 .env
 *.db
+.pytest_cache/
+.mypy_cache/
+flight_price_history_live.csv

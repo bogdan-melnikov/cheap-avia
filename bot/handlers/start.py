@@ -4,7 +4,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 
 from bot.keyboards import main_menu, back_menu
-from bot.keyboards import main_menu
 from bot.states import BuyFlow
 from bot.texts import GREETING, CANCELLED, ASK_DESTINATION
 
