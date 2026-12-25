@@ -24,15 +24,15 @@ Airfare prices fluctuate significantly depending on seasonality and how many day
 
 ```mermaid
 flowchart TD
-    User["Telegram User"] -->|FSM Dialog: Destination -> Origin -> Date| Bot["Telegram Bot (aiogram 3)"]
-    Bot --> Predictor["Analytics Predictor (analytics/predictor.py)"]
-    Predictor -->|Async Queries (SQLAlchemy 2.0 + asyncpg)| PG[("PostgreSQL 16\nroutes, price_history")]
+    User["Telegram User"] -->|"FSM Dialog: Destination → Origin → Date"| Bot["Telegram Bot<br/>(aiogram 3)"]
+    Bot --> Predictor["Analytics Predictor<br/>(analytics/predictor.py)"]
+    Predictor -->|"Async Queries<br/>(SQLAlchemy 2.0 + asyncpg)"| PG[("PostgreSQL 16<br/>routes, price_history")]
 
-    CSV["Historical Dataset\ndata/flight_price_history_2025.csv\n(13,140 rows)"] -->|Auto Seed on Startup (db-init)| Loader["Idempotent CSV Loader\n(analytics/load_csv.py)"]
-    Loader -->|Batch Insert| PG
+    CSV["Historical Dataset<br/>data/flight_price_history_2025.csv<br/>(13,140 rows)"] -->|"Auto Seed on Startup<br/>(db-init)"| Loader["Idempotent CSV Loader<br/>(analytics/load_csv.py)"]
+    Loader -->|"Batch Insert"| PG
 
-    CSV -->|Direct pandas Read| CLI["Standalone CLI Evaluator\n(scripts/check_price.py)"]
-    CLI -->|JSON Buy-Window Report| Terminal["Developer / Analyst CLI"]
+    CSV -->|"Direct pandas Read"| CLI["Standalone CLI Evaluator<br/>(scripts/check_price.py)"]
+    CLI -->|"JSON Buy-Window Report"| Terminal["Developer / Analyst CLI"]
 ```
 
 ### Project Structure
